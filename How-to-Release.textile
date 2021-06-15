@@ -1,0 +1,29 @@
+This document contains all steps that need to be followed while releasing a new version of the charts for any of the Pravega components. We will be maintaining the charts for the following Pravega components within the ["gh-pages":https://github.com/pravega/charts/tree/gh-pages] branch of this repository
+
+* Pravega Operator
+* Pravega
+* Bookkeeper Operator
+* Bookkeeper
+* Zookeeper Operator
+* Zookeeper
+
+The release of the helm charts is independent of the release of the underlying applications. A new release of the charts will be done either when there is a change in the charts itself, or when a new release is available for its corresponding component. 
+
+The following steps need to be followed while making a new release of the charts for any of the components
+
+# If there is a new release version available for the underlying component, update both the *AppVersion* as well as *Version* fields within the file Chart.yaml. The *AppVersion* should be same as the released version of the component. If the release is being done because of a change in the charts itself and there is no new release version available for the underlying component, the *AppVersion* remains the same as the previous release and only the *Version* field is updated.
+The *Version* field should be bumped up in each subsequent release, following the guidelines mentioned ["here":#versioning]
+# Run the following command in the folder containing the charts for this component within the master branch of this repository
+<pre><code>helm package charts/<component-name></code></pre>
+# Copy the tar created from the previous command into the *gh-pages* branch
+# Checkout the gh-pages branch and run the following command
+<pre><code>git checkout gh-pages
+helm repo index . </code></pre>
+# Push all the changes into the gh-pages branch of this repository
+
+<h2><a name="versioning">Versioning</a></h2>
+The following points need to be kept in mind while versioning the charts
+# The chart version should follow ["semantic versioning":https://semver.org/]
+# Any breaking (backwards incompatible) changes to a chart should bump up the MAJOR version
+# A change to the AppVersion should bump up the MINOR version
+# Any bug fixes to the charts for a given AppVersion should bump up the PATCH version
