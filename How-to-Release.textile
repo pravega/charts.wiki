@@ -17,8 +17,7 @@ The *Version* field should be bumped up in each subsequent release, following th
 <pre><code>helm package charts/<component-name></code></pre>
 # Copy the tar created from the previous command into the *gh-pages* branch
 # Checkout the gh-pages branch and run the following command
-<pre><code>git checkout gh-pages
-helm repo index . </code></pre>
+<pre><code>helm repo index . </code></pre>
 # Push all the changes into the gh-pages branch of this repository
 
 <h2><a name="versioning">Versioning</a></h2>
