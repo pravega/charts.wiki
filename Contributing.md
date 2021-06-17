@@ -20,14 +20,16 @@ To produce a pull request, follow these steps:
 
 - **Branch name:** Use the following pattern to create your new branch name: `issue-number-description`, e.g., `issue-1023-reformat-testutils`.
 
-- **Create a pull request:** Github gives you the option of creating a pull request. Give it a title following this format `Issue ###: Description`, e.g., `Issue 1023: Reformat testutils`. Follow the guidelines in the description and try to provide as much information as possible to help the reviewer understand what is being addressed. It is important that you try to do a good job with the description to make the job of the code reviewer easier. A good description not only reduces review time, but also reduces the probability of a misunderstanding with the pull request.
+- **Create a pull request:** Github gives you the option of creating a pull request. Give it a title following this format `[component name] Issue ###: Description`, e.g., `[bookkeeper-operator] Issue 1023: Updating CRD`. Follow the guidelines in the description and try to provide as much information as possible to help the reviewer understand what is being addressed. It is important that you try to do a good job with the description to make the job of the code reviewer easier. A good description not only reduces review time, but also reduces the probability of a misunderstanding with the pull request.
 
-- **Merging:** If you are a committer, see this document: [Guidelines for Committers](https://github.com/pravega/pravega-operator/wiki/Guidelines-for-Committers)
+- **Checks:** The user should ensure that the following checks are adhered to before raising a pull request
+  1. Must pass ["DCO check":#sign]
+  2. Must follow ["charts best practices":https://helm.sh/docs/chart_best_practices/]
+  3. The chart version should follow ["semver":https://semver.org/] principles
 
 Another important point to consider is how to keep up with changes against the base the branch (the one your pull request is comparing against). Let's assume that the base branch is master. To make sure that your changes reflect the recent commits, we recommend that you `rebase` frequently. The command we suggest you use is:
 
 ```
-
 git pull --rebase upstream master
 git push --force origin <pr-branch-name> 
 ```
@@ -46,7 +48,7 @@ For the description, there three parts:
 
 - _Problem description:_ Describe what it is that we need to change. If it is a bug, describe the observed symptoms. If it is a new feature, describe it is supposed to be with as much detail as possible.
 
-- _Problem location:_ This part refers to where in the code we are supposed to make changes. For example, if it is bug in the pravega operator charts, then in this part say at least "Pravega Operator Charts". If you know more about it, then please add it. For example, if you that there is an issue with a specific file, then specify it in this part.
+- _Problem location:_ This part refers to which component (and preferably where in that component) we are supposed to make changes. For example, if it is bug in the pravega operator charts, then in this part say at least "Pravega Operator Charts". If you know more about it, then please add it. For example, if you that there is an issue with a specific file, then specify it in this part.
 
 - _Suggestion for an improvement:_ This section is designed to let you give a suggestion for how to fix the bug described in the Problem description or how to implement the feature described in that same section. Please make an effort to separate between problem statement (Problem Description section) and solution (Suggestion for an improvement).
 
@@ -54,10 +56,10 @@ We next discuss how to create a pull request.
 
 # Creating a pull request
 
-When creating a pull request, there are also two important parts: title and description. The title can be the same as the one of the issue, but it must be prefixed with the issue number, e.g.:
+When creating a pull request, there are also two important parts: title and description. The title can be the same as the one of the issue, but it must be prefixed with the name of the component followed by the issue number, for e.g.:
 
 ```
-Issue 724: Change log level in the segment store
+[bookkeeper-operator] Issue 24: Adding support for custom annotations
 ```
 The description has four parts:
 
@@ -69,7 +71,14 @@ The description has four parts:
 
 - **How to verify it:** For most of the PRs, the answer here will be trivial: the build must pass, system tests must pass, visual inspection, etc. This section becomes more important when the way to reproduce the issue the PR is resolving is non-trivial, like running some specific command or workload generator.
 
+- **Checklist:** This contains a few points as checklists, which is meant to help both the committer as well as the reviewer. It serves as a final reminder to the committer to perform these checks before creating the pull request. At the same time, it also helps the reviewer to understand whether these checks have been performed by the committer or not. The points covered in this section include
+  1. Checking that the title of the PR follows the guidelines
+  2. Ensuring that the output of helm lint command has been verified
+  3. Ensuring whether the changes in the PR have been tested manually
+
 # Signing your commits <a name="sign"></a>
+
+["The Developer Certificate of Origin (DCO)":https://developercertificate.org/] is a lightweight way for contributors to certify that they wrote or otherwise have the right to submit the code they are contributing to the project. Contributors must sign-off that they adhere to these requirements by adding a Signed-off-by line to commit messages.
 
 ## Using the git command line
 
