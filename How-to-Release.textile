@@ -1,4 +1,4 @@
-This document contains all steps that need to be followed while releasing a new version of the charts for any of the Pravega components. We will be maintaining the charts for the following Pravega components within the ["gh-pages":https://github.com/pravega/charts/tree/gh-pages] branch of this repository
+This repository comprises the following different components, each of which will be maintained and released separately. The components are
 
 * Pravega Operator
 * Pravega
@@ -7,22 +7,50 @@ This document contains all steps that need to be followed while releasing a new 
 * Zookeeper Operator
 * Zookeeper
 
-The release of the helm charts is independent of the release of the underlying applications. A new release of the charts will be done either when there is a change in the charts itself, or when a new release is available for its corresponding component. 
+This document contains all steps that need to be followed if you are willing to release a new version of the charts for any of the above components.
 
-The following steps need to be followed while making a new release of the charts for any of the components
+<h2>Steps to Release the charts for a given component</h2>
 
-# If there is a new release version available for the underlying component, update both the *AppVersion* as well as *Version* fields within the file Chart.yaml. The *AppVersion* should be same as the released version of the component. If the release is being done because of a change in the charts itself and there is no new release version available for the underlying component, the *AppVersion* remains the same as the previous release and only the *Version* field is updated.
-The *Version* field should be bumped up in each subsequent release, following the guidelines mentioned ["here":#versioning]
-# Run the following command in the folder containing the charts for this component within the master branch of this repository
-<pre><code>helm package charts/<component-name></code></pre>
-# Copy the tar created from the previous command into the *gh-pages* branch
-# Checkout the gh-pages branch and run the following command
-<pre><code>helm repo index . </code></pre>
-# Push all the changes into the gh-pages branch of this repository
+Assuming for the sake of the example that you want to release the charts for the *bookkeeper-operator* where the version of the charts is *0.2.0*. In order to do that, the following steps would need to be followed
 
-<h2><a name="versioning">Versioning</a></h2>
-The following points need to be kept in mind while versioning the charts
-# The chart version should follow ["semantic versioning":https://semver.org/]
-# Any breaking (backwards incompatible) changes to a chart should bump up the MAJOR version
-# A change to the AppVersion should bump up the MINOR version
-# Any bug fixes to the charts for a given AppVersion should bump up the PATCH version
+<h3>Step 1. Bump up the Chart Version</h3>
+
+Create a pull request to bump up the *version* field within the Chart.yaml file of the bookkeeper-operator. The following points need to be kept in mind while versioning the charts
+* The chart version should follow ["semantic versioning":https://semver.org/]
+* Any breaking (backwards incompatible) changes to a chart should bump up the MAJOR version
+* A change to the appVersion should bump up the MINOR version
+* Any bug fixes to the charts for a given appVersion should bump up the PATCH version
+
+Ensure that the value for the field *appVersion* within the Chart.yaml file reflects the correct version of the image that this chart would help install. Also ensure that the fields are correctly updated in the chart README.
+
+Merge this change to the master. 
+
+<h3>Step 2. Create a release on GitHub</h3>
+On the GitHub repository page, go to releases and create a new draft. On the draft:
+* Create a new tag corresponding to the release 
+Fill out the tag field and name it in accordance to the component being released and the version of the chart, for eg. in our case, the tag would be named as <code>bookkeeper-operator-0.2.0</code> 
+* Do not check the pre-release box
+
+<h3>Step 3. Build the artifacts</h3>
+Clone this repository, checkout to master branch and then run the following command to create the packaged charts in a temporary placeholder. For the sake of the demonstration, let us assume that this placeholder is the folder <code>~/tmp/</code> which would have been created beforehand
+<pre><code>helm package charts/bookkeeper-operator --destination ~/tmp/</code></pre>
+This would create the file <code>bookkeeper-operator-0.2.0.tgz</code>
+
+<h3>Step 4. Publish the artifacts</h3>
+This includes pushing the packaged charts to the gh-pages branch, which can be done by executing the following commands
+<pre><code>git checkout gh-pages 
+cp ~/tmp/bookkeeper-operator-0.2.0.tgz .
+helm repo index .
+git add .
+git commit -s -m "Publishing bookkeeper-operator-0.2.0 charts"
+git push origin gh-pages</code></pre>
+
+<h3>Step 5. Release notes</h3>
+Create a release notes text file containing the following
+* Some introductory text, highlighting the important changes going in the release.
+* A full list of commits that you can get with the following command
+<code>git log <commit-id-of-last-release>..<current-commit-id></code>
+Add the list to the release notes file and attach it the notes box in the release draft.
+
+<h3>Step 6. Publishing</h3>
+Once this is all done, publish the release by clicking on the <code>Publish release</code> button on the draft page.
