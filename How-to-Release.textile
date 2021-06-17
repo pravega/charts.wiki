@@ -48,9 +48,8 @@ git push origin gh-pages</code></pre>
 <h3>Step 5. Release notes</h3>
 Create a release notes text file containing the following
 * Some introductory text, highlighting the important changes going in the release.
-* A full list of commits that you can get with the following command
-<code>git log <commit-id-of-last-release>..<current-commit-id></code>
-Add the list to the release notes file and attach it the notes box in the release draft.
+* A full list of commits that you can get with the following command. Add the list to the release notes file and attach it the notes box in the release draft.
+<pre><code>git log <commit-id-of-last-release>..<current-commit-id></code></pre>
 
 <h3>Step 6. Publishing</h3>
 Once this is all done, publish the release by clicking on the <code>Publish release</code> button on the draft page.
