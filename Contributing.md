@@ -23,9 +23,9 @@ To produce a pull request, follow these steps:
 - **Create a pull request:** Github gives you the option of creating a pull request. Give it a title following this format `[component name] Issue ###: Description`, e.g., `[bookkeeper-operator] Issue 1023: Updating CRD`. Follow the guidelines in the description and try to provide as much information as possible to help the reviewer understand what is being addressed. It is important that you try to do a good job with the description to make the job of the code reviewer easier. A good description not only reduces review time, but also reduces the probability of a misunderstanding with the pull request.
 
 - **Checks:** The user should ensure that the following checks are adhered to before raising a pull request
-  1. Must pass ["DCO check":#sign]
-  2. Must follow ["charts best practices":https://helm.sh/docs/chart_best_practices/]
-  3. The chart version should follow ["semver":https://semver.org/] principles
+  1. Must pass [DCO check](#sign)
+  2. Must follow [charts best practices](https://helm.sh/docs/chart_best_practices/)
+  3. The chart version should follow [semver](https://semver.org/) principles
 
 Another important point to consider is how to keep up with changes against the base the branch (the one your pull request is comparing against). Let's assume that the base branch is master. To make sure that your changes reflect the recent commits, we recommend that you `rebase` frequently. The command we suggest you use is:
 
@@ -72,15 +72,15 @@ The description has four parts:
 - **How to verify it:** For most of the PRs, the answer here will be trivial: the build must pass, system tests must pass, visual inspection, etc. This section becomes more important when the way to reproduce the issue the PR is resolving is non-trivial, like running some specific command or workload generator.
 
 - **Checklist:** This contains a few points as checklists, which is meant to help both the committer as well as the reviewer. It serves as a final reminder to the committer to perform these checks before creating the pull request. At the same time, it also helps the reviewer to understand whether these checks have been performed by the committer or not. The points covered in this section include
-  1. Checking that the title of the PR follows the guidelines
+  1. Checking that the title of the PR follows the naming guidelines
   2. Ensuring that the output of helm lint command has been verified
   3. Ensuring whether the changes in the PR have been tested manually
 
 # Signing your commits <a name="sign"></a>
 
-["The Developer Certificate of Origin (DCO)":https://developercertificate.org/] is a lightweight way for contributors to certify that they wrote or otherwise have the right to submit the code they are contributing to the project. Contributors must sign-off that they adhere to these requirements by adding a Signed-off-by line to commit messages.
+[The Developer Certificate of Origin (DCO)](https://developercertificate.org/) is a lightweight way for contributors to certify that they wrote or otherwise have the right to submit the code they are contributing to the project. Contributors must sign-off that they adhere to these requirements by adding a `Signed-off-by` line to commit messages.
 
-## Using the git command line
+## Using the git command line for signing your commits
 
 Use either `--signoff` or `-s` with the commit command. See this [document](https://probot.github.io/apps/dco/) for an example.
 
@@ -89,7 +89,7 @@ Make sure you have your user name and e-mail set. The `--signoff | -s` option wi
 - Setting up your github user name [reference](https://help.github.com/articles/setting-your-username-in-git/)
 - Setting up your e-mail address [reference](https://help.github.com/articles/setting-your-commit-email-address-in-git/)
 
-# I have forgot to sign-off a commit in my pull request
+## I have forgot to sign-off a commit in my pull request
 There are a few ways to fix this, one such a way is to squash commits into one that is signed off. Use a command like:
 ```
 git rebase --signoff -i <after-this-commit>
