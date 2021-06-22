@@ -13,17 +13,16 @@ This document contains all steps that need to be followed if you are willing to 
 
 Assuming for the sake of the example that you want to release the charts for the *bookkeeper-operator* where the version of the charts is *0.2.0*. In order to do that, the following steps would need to be followed
 
-<h3>Step 1. Bump up the Chart Version</h3>
+<h3>Step 1. Verify the Chart Version</h3>
+The value for the field *appVersion* within the Chart.yaml file reflects the correct version of the image that this chart would help install. If the changes being published include a change in the appVersion field, the MAJOR version should be incremented and PATCH version should be reset for the *version* field within the Chart.yaml file.
 
-Create a pull request to bump up the *version* field within the Chart.yaml file of the bookkeeper-operator. The following points need to be kept in mind while versioning the charts
+The following points need to be kept in mind while versioning the charts
 * The chart version should follow ["semantic versioning":https://semver.org/]
 * Any breaking (backwards incompatible) changes to a chart should bump up the MAJOR version
 * A change to the appVersion should bump up the MINOR version
 * Any bug fixes to the charts for a given appVersion should bump up the PATCH version
 
-Ensure that the value for the field *appVersion* within the Chart.yaml file reflects the correct version of the image that this chart would help install. Also ensure that the fields are correctly updated in the chart README.
-
-Merge this change to the master. 
+Also ensure that the fields are correctly updated in the chart README.
 
 <h3>Step 2. Create a release on GitHub</h3>
 On the GitHub repository page, go to releases and create a new draft. On the draft:
@@ -31,12 +30,24 @@ On the GitHub repository page, go to releases and create a new draft. On the dra
 Fill out the tag field and name it in accordance to the component being released and the version of the chart, for eg. in our case, the tag would be named as <code>bookkeeper-operator-0.2.0</code> 
 * Do not check the pre-release box
 
-<h3>Step 3. Build the artifacts</h3>
+<h3>Step 3. Prepare the release notes</h3>
+Create a release notes text file containing the following
+* Some introductory text, highlighting the important changes going in the release.
+* A full list of commits that you can get with the following command. Add the list to the release notes file and attach it the notes box in the release draft.
+<pre><code>git log <commit-id-of-last-release>..<current-commit-id></code></pre>
+
+<h3>Step 4. Publishing</h3>
+Once this is all done, publish the release by clicking on the <code>Publish release</code> button on the draft page.
+
+<h3>Step 5. Bump up the Chart Version</h3>
+Create a pull request to bump up the *version* field within the Chart.yaml file of the bookkeeper-operator by incrementing the PATCH version. Merge this change to the master. 
+
+<h3>Step 6. Build the artifacts</h3>
 Clone this repository, checkout to master branch and then run the following command to create the packaged charts in a temporary placeholder. For the sake of the demonstration, let us assume that this placeholder is the folder <code>~/tmp/</code> which would have been created beforehand
 <pre><code>helm package charts/bookkeeper-operator --destination ~/tmp/</code></pre>
 This would create the file <code>bookkeeper-operator-0.2.0.tgz</code>
 
-<h3>Step 4. Publish the artifacts</h3>
+<h3>Step 7. Publish the artifacts</h3>
 This includes pushing the packaged charts to the gh-pages branch, which can be done by executing the following commands
 <pre><code>git checkout gh-pages 
 cp ~/tmp/bookkeeper-operator-0.2.0.tgz .
@@ -44,12 +55,3 @@ helm repo index .
 git add .
 git commit -s -m "Publishing bookkeeper-operator-0.2.0 charts"
 git push origin gh-pages</code></pre>
-
-<h3>Step 5. Release notes</h3>
-Create a release notes text file containing the following
-* Some introductory text, highlighting the important changes going in the release.
-* A full list of commits that you can get with the following command. Add the list to the release notes file and attach it the notes box in the release draft.
-<pre><code>git log <commit-id-of-last-release>..<current-commit-id></code></pre>
-
-<h3>Step 6. Publishing</h3>
-Once this is all done, publish the release by clicking on the <code>Publish release</code> button on the draft page.
