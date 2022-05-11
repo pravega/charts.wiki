@@ -39,15 +39,12 @@ Create a release notes text file containing the following
 <h3>Step 4. Publishing</h3>
 Once this is all done, publish the release by clicking on the <code>Publish release</code> button on the draft page.
 
-<h3>Step 5. Bump up the Chart Version</h3>
-Create a pull request to bump up the *version* field within the Chart.yaml file of the bookkeeper-operator by incrementing the PATCH version. Merge this change to the master. 
-
-<h3>Step 6. Build the artifacts</h3>
+<h3>Step 5. Build the artifacts</h3>
 Clone this repository, checkout to master branch and then run the following command to create the packaged charts in a temporary placeholder. For the sake of the demonstration, let us assume that this placeholder is the folder <code>~/tmp/</code> which would have been created beforehand
 <pre><code>helm package charts/bookkeeper-operator --destination ~/tmp/</code></pre>
 This would create the file <code>bookkeeper-operator-0.2.0.tgz</code>
 
-<h3>Step 7. Publish the artifacts</h3>
+<h3>Step 6. Publish the artifacts</h3>
 This includes pushing the packaged charts to the gh-pages branch, which can be done by executing the following commands
 <pre><code>git checkout gh-pages 
 cp ~/tmp/bookkeeper-operator-0.2.0.tgz .
@@ -55,3 +52,6 @@ helm repo index .
 git add .
 git commit -s -m "Publishing bookkeeper-operator-0.2.0 charts"
 git push origin gh-pages</code></pre>
+
+<h3>Step 7. Bump up the Chart Version</h3>
+Create a pull request to bump up the *version* field within the Chart.yaml file of the bookkeeper-operator by incrementing the PATCH version. Merge this change to the master. 
